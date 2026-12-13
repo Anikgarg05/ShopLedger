@@ -1,49 +1,59 @@
-# ShopLedger
+# ShopLedger: Smart Business & Credit Management (MERN)
 
-**ShopLedger** is a full-stack MERN customer credit and ledger management web application built for shopkeepers to track credit extended to customers, payments received, outstanding balances, top debtors, and monthly credit-versus-payment trends.
+A shopkeeper registers, adds customers, records **credit** (goods given on credit) and **payments** (money received), and sees outstanding balances, history and charts.
 
-## Features and Functionality
-
-- **User Authentication & Protected Routes:** Supports user registration and login with token-based session handling (`AuthContext`), automatic redirect to `/login` for unauthenticated users, and shop/user profile display in the navigation sidebar.
-- **Dashboard Analytics:** Displays the total outstanding balance across customers, how many customers currently owe money out of total customers, credit given and payments received in the current month, a 6-month bar chart (`Recharts`), and a "Who owes the most" breakdown.
-- **Customer Directory & Filtering:** Allows creating, editing, viewing, and deleting customers, with debounced search by name or phone and status filtering (`All customers`, `Owing money`, `Settled`).
-- **Transaction Ledger (`credit` & `debit`):** Lets shopkeepers record credit given or payments received with an amount (`₹`), date, and optional note, inspect chronological customer transaction history, and delete transactions.
-- **Responsive Interface:** Features a persistent desktop sidebar layout that adapts to mobile screens, formatted with Indian Rupee (`en-IN`, `INR`) currency display.
-
-## Technologies Used
-
-- **Frontend:** React (`^18.3.1`), React Router DOM (`^6.26.0`), Recharts (`^2.12.7`), Vite (`^5.4.0`), `@vitejs/plugin-react` (`^4.3.1`), CSS (`DM Sans` typography)
-- **Backend:** Node.js, Express (`app.js` / `server.js`), MongoDB / Mongoose (`config/db.js`, `models/`, `controllers/`, `routes/`, `services/`, `middleware/`)
-- **Testing & Tooling:** API test suite (`server/tests/api.test.js`), npm, Git
-
-## Application Architecture
-
-ShopLedger follows a client-server monorepo structure (`shopledger-mern`):
-
-```text
-shopledger-mern/
-├── client/
+## Structure
+```
+shopledger/
+├── server/
 │   ├── src/
-│   │   ├── components/     # CustomerForm.jsx, Layout.jsx, Modal.jsx
-│   │   ├── context/        # AuthContext.jsx
-│   │   ├── pages/          # AuthPage.jsx, Dashboard.jsx, Customers.jsx, CustomerDetail.jsx
-│   │   ├── api.js          # Fetch client, token helpers, INR & date formatters
-│   │   ├── App.jsx         # Route definitions and Protected wrapper
-│   │   ├── main.jsx        # React root & providers
-│   │   └── styles.css      # Application styles & responsive rules
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js      # Vite dev server (port 5173) & /api proxy to http://localhost:5000
-└── server/
-    ├── src/
-    │   ├── config/         # db.js
-    │   ├── controllers/    # authController.js, customerController.js, dashboardController.js, transactionController.js
-    │   ├── middleware/     # auth.js, errorHandler.js
-    │   ├── models/         # Customer.js, Transaction.js, User.js
-    │   ├── routes/         # index.js
-    │   ├── services/       # balance.js
-    │   └── utils/          # asyncHandler.js
-    ├── tests/
-    │   └── api.test.js
-    ├── .env.example
-    └── package.json
+│   │   ├── config/db.js              MongoDB connection
+│   │   ├── models/                   User, Customer, Transaction (Mongoose schemas)
+│   │   ├── controllers/              auth, customer, transaction, dashboard logic
+│   │   ├── services/balance.js       balance = credit − debit (aggregation)
+│   │   ├── middleware/               auth (JWT), errorHandler
+│   │   ├── routes/index.js           URL → controller map
+│   │   ├── utils/asyncHandler.js
+│   │   ├── app.js                    Express app (importable by tests)
+│   │   └── server.js                 loads env, connects DB, listens
+│   └── tests/api.test.js             Jest + Supertest
+└── client/
+    └── src/
+        ├── api.js                    fetch wrapper + formatters
+        ├── context/AuthContext.jsx   login state
+        ├── components/               Layout, Modal, CustomerForm
+        ├── pages/                    AuthPage, Dashboard, Customers, CustomerDetail
+        └── styles.css
+```
+
+## Run
+```bash
+cd server && cp .env.example .env     # fill MONGO_URI and JWT_SECRET
+npm install && npm run dev            # http://localhost:5000
+cd client && npm install && npm run dev   # http://localhost:5173
+cd server && npm test                 # in-memory MongoDB
+```
+
+## API (all except /auth/* and /health need `Authorization: Bearer <token>`)
+| Method | Path | Purpose |
+|---|---|---|
+| POST | /api/auth/register, /api/auth/login | returns `{ token, user }` |
+| GET | /api/auth/me | current user |
+| GET | /api/customers?search=&status=owing\|settled | list with balances |
+| POST | /api/customers | create |
+| GET/PUT/DELETE | /api/customers/:id | read (with totals) / update / delete + its transactions |
+| GET/POST | /api/customers/:id/transactions | history / record `{type: credit\|debit, amount, note?, date?}` |
+| DELETE | /api/transactions/:id | remove a transaction |
+| GET | /api/dashboard | totals, 6-month series, top debtors |
+
+## Design decisions
+- **Balance is computed, not stored**, so it can never go out of sync with the transactions.
+- Every query is scoped by `user`, so one shopkeeper can never read another's data (tested).
+- Passwords are hashed with bcrypt and excluded from queries by default; login errors don't reveal whether an email exists.
+- Business rules: a payment cannot exceed the outstanding balance; a credit cannot be deleted if payments depend on it.
+
+## Known limitations
+- No rate limiting, email verification or password reset.
+- JWT is kept in localStorage (simple, but exposed to XSS; httpOnly cookies are stronger).
+- The overpayment check is not atomic, so two simultaneous payments could slip through (fix: MongoDB transactions).
+- Single currency (INR), no pagination, no frontend automated tests.
