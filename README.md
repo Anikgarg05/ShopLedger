@@ -1,27 +1,49 @@
 # ShopLedger
 
-ShopLedger is a MERN-stack shop credit and customer ledger application designed to help shopkeepers track customer credit given, payments received, outstanding balances, and monthly cash/credit trends.
+**ShopLedger** is a full-stack MERN customer credit and ledger management web application built for shopkeepers to track credit extended to customers, payments received, outstanding balances, top debtors, and monthly credit-versus-payment trends.
 
 ## Features and Functionality
-- **Authentication & Protected Routes:** User registration, login, session persistence via token/context, and protected dashboard/customer routes.
-- **Dashboard Overview:** Displays total outstanding balance, count of customers owing money vs. total customers, credit given and payments received this month, a 6-month bar chart, and a "Who owes the most" list.
-- **Customer Management:** Add, view, edit, and delete customers, with live search by name/phone and status filtering (`All customers`, `Owing money`, `Settled`).
-- **Transaction Ledger:** Record credit given or payments received with amount, date, and note; view customer transaction history; and delete individual transactions.
-- **Responsive UI:** Desktop sidebar navigation and mobile-friendly responsive layout formatted for INR (`₹` / `en-IN`).
+
+- **User Authentication & Protected Routes:** Supports user registration and login with token-based session handling (`AuthContext`), automatic redirect to `/login` for unauthenticated users, and shop/user profile display in the navigation sidebar.
+- **Dashboard Analytics:** Displays the total outstanding balance across customers, how many customers currently owe money out of total customers, credit given and payments received in the current month, a 6-month bar chart (`Recharts`), and a "Who owes the most" breakdown.
+- **Customer Directory & Filtering:** Allows creating, editing, viewing, and deleting customers, with debounced search by name or phone and status filtering (`All customers`, `Owing money`, `Settled`).
+- **Transaction Ledger (`credit` & `debit`):** Lets shopkeepers record credit given or payments received with an amount (`₹`), date, and optional note, inspect chronological customer transaction history, and delete transactions.
+- **Responsive Interface:** Features a persistent desktop sidebar layout that adapts to mobile screens, formatted with Indian Rupee (`en-IN`, `INR`) currency display.
 
 ## Technologies Used
-- **Frontend:** React 18, React Router DOM v6, Recharts v2, Vite v5, CSS (`DM Sans`)
+
+- **Frontend:** React (`^18.3.1`), React Router DOM (`^6.26.0`), Recharts (`^2.12.7`), Vite (`^5.4.0`), `@vitejs/plugin-react` (`^4.3.1`), CSS (`DM Sans` typography)
 - **Backend:** Node.js, Express (`app.js` / `server.js`), MongoDB / Mongoose (`config/db.js`, `models/`, `controllers/`, `routes/`, `services/`, `middleware/`)
-- **Testing & Tooling:** API test suite (`server/tests/api.test.js`), npm
+- **Testing & Tooling:** API test suite (`server/tests/api.test.js`), npm, Git
 
 ## Application Architecture
-ShopLedger is organized as a client-server monorepo (`shopledger-mern`):
-- **`client/`**: React single-page application using context state (`AuthContext`), route protection (`App.jsx`), API wrapper (`src/api.js`), reusable UI (`Layout`, `Modal`, `CustomerForm`), and pages (`AuthPage`, `Dashboard`, `Customers`, `CustomerDetail`).
-- **`server/`**: REST API structure separating routes (`src/routes/index.js`), controllers (`authController`, `customerController`, `dashboardController`, `transactionController`), models (`User`, `Customer`, `Transaction`), balance/business logic (`src/services/balance.js`), middleware (`auth`, `errorHandler`), and database config (`src/config/db.js`).
-- **Local Dev Proxy:** Vite runs on `http://localhost:5173` and proxies `/api` requests to `http://localhost:5000`.
 
-## Setup and Installation Instructions
-1. **Clone the repository:**
-   ```bash
-   git clone <your-public-github-repo-url>
-   cd shopledger-mern
+ShopLedger follows a client-server monorepo structure (`shopledger-mern`):
+
+```text
+shopledger-mern/
+├── client/
+│   ├── src/
+│   │   ├── components/     # CustomerForm.jsx, Layout.jsx, Modal.jsx
+│   │   ├── context/        # AuthContext.jsx
+│   │   ├── pages/          # AuthPage.jsx, Dashboard.jsx, Customers.jsx, CustomerDetail.jsx
+│   │   ├── api.js          # Fetch client, token helpers, INR & date formatters
+│   │   ├── App.jsx         # Route definitions and Protected wrapper
+│   │   ├── main.jsx        # React root & providers
+│   │   └── styles.css      # Application styles & responsive rules
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js      # Vite dev server (port 5173) & /api proxy to http://localhost:5000
+└── server/
+    ├── src/
+    │   ├── config/         # db.js
+    │   ├── controllers/    # authController.js, customerController.js, dashboardController.js, transactionController.js
+    │   ├── middleware/     # auth.js, errorHandler.js
+    │   ├── models/         # Customer.js, Transaction.js, User.js
+    │   ├── routes/         # index.js
+    │   ├── services/       # balance.js
+    │   └── utils/          # asyncHandler.js
+    ├── tests/
+    │   └── api.test.js
+    ├── .env.example
+    └── package.json
