@@ -82,20 +82,19 @@ cd server && npm test                 # in-memory MongoDB
 - The overpayment check is not atomic, so two simultaneous payments could slip through (fix: MongoDB transactions).
 - Single currency (INR), no pagination, no frontend automated tests.
 
-Setup and Installation Instructions
+## Setup and Installation Instructions
 
-Prerequisites
+### Prerequisites
 
 Make sure the following are installed on your system:
 
-Node.js & npm – Required to run the application.
+- **Node.js & npm** – Required to run the application.
+- **MongoDB** – Either a local MongoDB instance running on `127.0.0.1:27017` or a MongoDB Atlas cluster with your IP address allowed in Network Access.
+- **Git** – Required to clone the repository.
 
-MongoDB – Either a local MongoDB instance running on 127.0.0.1:27017 or a MongoDB Atlas cluster with your IP address allowed in Network Access.
+### 1. Clone the Repository
 
-Git – Required to clone the repository.
-
-1. Clone the Repository
-
+```bash
 git clone <your-public-github-repository-url>
 cd shopledger-mern
 
