@@ -95,7 +95,7 @@ Make sure the following are installed on your system:
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-public-github-repository-url>
+git clone <https://github.com/Anikgarg05/ShopLedger.git>
 cd shopledger-mern
 
 ## 2. Create and Configure `server/.env`
