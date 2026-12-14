@@ -98,155 +98,157 @@ Make sure the following are installed on your system:
 git clone <your-public-github-repository-url>
 cd shopledger-mern
 
-### 2. Create and Configure server/.env
+## 2. Create and Configure `server/.env`
+
+First, copy the example environment file to create your local `.env` file.
+
+**Windows Command Prompt (CMD):**
+
+```cmd
+copy server\.env.example server\.env
+```
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item server\.env.example server\.env
+```
+
+**macOS / Linux / Git Bash:**
 
 ```bash
-First, copy the example environment file to create your local .env file.
-
-Windows Command Prompt (CMD):
-
-copy server\.env.example server\.env
-
-Windows PowerShell:
-
-Copy-Item server\.env.example server\.env
-
-macOS / Linux / Git Bash:
-
 cp server/.env.example server/.env
+```
 
-Open server/.env and configure the following environment variables:
+Open `server/.env` and configure the following environment variables:
 
+```env
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/shopledger
 JWT_SECRET=replace-with-a-long-random-secret
 CLIENT_URL=http://localhost:5173
+```
 
-Note:
+**Note:**
 
-If you are using MongoDB Atlas, replace MONGO_URI with your Atlas connection string.
+- If you are using MongoDB Atlas, replace `MONGO_URI` with your Atlas connection string.
+- Never commit your actual `server/.env` file or expose your database credentials and JWT secret on GitHub.
+- Make sure `server/.env` is included in `.gitignore`.
 
-Never commit your actual server/.env file or expose your database credentials and JWT secret on GitHub.
-
-Make sure server/.env is included in .gitignore.
-
-3. Install Backend Dependencies
+## 3. Install Backend Dependencies
 
 Open a terminal and execute:
 
+```bash
 cd server
 npm install
+```
 
-4. Install Frontend Dependencies
+## 4. Install Frontend Dependencies
 
 Open another terminal or navigate to the client directory:
 
+```bash
 cd ../client
 npm install
+```
 
-5. Start MongoDB (Local Installation Only)
+## 5. Start MongoDB (Local Installation Only)
 
 If you are using MongoDB locally on Windows, open Command Prompt as Administrator and execute:
 
+```cmd
 net start MongoDB
+```
 
 If MongoDB is already running, you can skip this step.
 
-Note: If you are using MongoDB Atlas, ensure your cluster is active and skip this step.
+**Note:** If you are using MongoDB Atlas, ensure your cluster is active and skip this step.
 
-6. Run the Application
+## 6. Run the Application
 
 You need to run the backend and frontend in two separate terminals.
 
-Terminal 1 – Backend Server
+**Terminal 1 – Backend Server**
 
+```bash
 cd server
 npm run dev
+```
 
 Backend API will run at:
 
-http://localhost:5000
+`http://localhost:5000`
 
-If the dev script is not available in your server/package.json, use the configured start command instead:
+If the `dev` script is not available in your `server/package.json`, use the configured start command instead:
 
+```bash
 npm start
+```
 
-Terminal 2 – Frontend Server
+**Terminal 2 – Frontend Server**
 
+```bash
 cd client
 npm run dev
+```
 
 Frontend application will run at:
 
-http://localhost:5173
+`http://localhost:5173`
 
-7. Verify the Application
+## 7. Verify the Application
 
 Once both servers are running:
 
-Open http://localhost:5173 in your browser.
+1. Open `http://localhost:5173` in your browser.
+2. Register a new shopkeeper account or log in.
+3. Add a customer to your customer list.
+4. Record credit and payment transactions.
+5. Verify that customer balances and transaction records are updated correctly.
+6. Confirm that the application is successfully communicating with MongoDB.
 
-Register a new shopkeeper account or log in.
+**Note:** Ensure that your Vite configuration proxies `/api` requests to `http://localhost:5000`.
 
-Add a customer to your customer list.
+## 8. Run Backend Tests (Optional)
 
-Record credit and payment transactions.
+If test scripts are configured in `server/package.json`, execute:
 
-Verify that customer balances and transaction records are updated correctly.
-
-Confirm that the application is successfully communicating with MongoDB.
-
-Note: Ensure that your Vite configuration proxies /api requests to http://localhost:5000.
-
-8. Run Backend Tests (Optional)
-
-If test scripts are configured in server/package.json, execute:
-
+```bash
 cd server
 npm test
+```
 
-Environment Variables
+---
 
-Variable
+## Environment Variables
 
-Description
+| Variable | Description |
+|---|---|
+| `PORT` | Backend server port |
+| `MONGO_URI` | MongoDB database connection string |
+| `JWT_SECRET` | Secret key used for JWT authentication |
+| `CLIENT_URL` | Frontend application URL |
 
-PORT
+---
 
-Backend server port
+## Troubleshooting
 
-MONGO_URI
+- **MongoDB connection error:** Ensure MongoDB is running or verify your MongoDB Atlas connection string.
+- **Port already in use:** Check whether another application is using port `5000` or `5173`.
+- **Module not found:** Run `npm install` inside both the `server` and `client` directories.
+- **Authentication issues:** Verify that `JWT_SECRET` is configured correctly.
+- **CORS errors:** Ensure `CLIENT_URL` matches your frontend URL.
 
-MongoDB database connection string
+---
 
-JWT_SECRET
+## Tech Stack
 
-Secret key used for JWT authentication
+- **Frontend:** React.js, Vite
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB
+- **Authentication:** JSON Web Tokens (JWT)
+- **Package Manager:** npm
 
-CLIENT_URL
-
-Frontend application URL
-
-Troubleshooting
-
-MongoDB connection error: Ensure MongoDB is running or verify your MongoDB Atlas connection string.
-
-Port already in use: Check whether another application is using port 5000 or 5173.
-
-Module not found: Run npm install inside both the server and client directories.
-
-Authentication issues: Verify that JWT_SECRET is configured correctly.
-
-CORS errors: Ensure CLIENT_URL matches your frontend URL.
-
-Tech Stack
-
-Frontend: React.js, Vite
-
-Backend: Node.js, Express.js
-
-Database: MongoDB
-
-Authentication: JSON Web Tokens (JWT)
 
 Package Manager: npm
