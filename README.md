@@ -98,8 +98,9 @@ Make sure the following are installed on your system:
 git clone <your-public-github-repository-url>
 cd shopledger-mern
 
-2. Create and Configure server/.env
+### 2. Create and Configure server/.env
 
+```bash
 First, copy the example environment file to create your local .env file.
 
 Windows Command Prompt (CMD):
