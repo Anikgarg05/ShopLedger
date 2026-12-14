@@ -82,6 +82,22 @@ cd server && npm test                 # in-memory MongoDB
 - The overpayment check is not atomic, so two simultaneous payments could slip through (fix: MongoDB transactions).
 - Single currency (INR), no pagination, no frontend automated tests.
 
+## Screenshots or Short Demonstration
+
+- **GitHub Repository:** <https://github.com/Anikgarg05/ShopLedger>/<ShopLedger>>
+
+### Login Screen
+![Login Screen](screenshots/login.jpg)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Customers Directory
+![Customers Directory](screenshots/customers.png)
+
+### Customer Ledger Detail
+![Customer Ledger Detail](screenshots/customer-detail.png)
+
 ## Setup and Installation Instructions
 
 ### Prerequisites
