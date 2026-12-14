@@ -21,7 +21,20 @@
 ShopLedger is organized as a client-server monorepo (`shopledger-mern` / `shopledger`):
 
 ```text
-shopledger/
+shopledger-mern/
+├── client/
+│   └── src/
+│       ├── api.js                    # fetch wrapper + formatters
+│       ├── context/
+│       │   └── AuthContext.jsx       # login state
+│       ├── components/               # Layout, Modal, CustomerForm
+│       ├── pages/                    # AuthPage, Dashboard, Customers, CustomerDetail
+│       └── styles.css
+├── screenshots/
+│   ├── customer-detail.png           # Customer ledger detail view
+│   ├── customers.png                 # Customers directory view
+│   ├── dashboard.png                 # Dashboard analytics view
+│   └── login.jpg                     # Login screen view
 ├── server/
 │   ├── src/
 │   │   ├── config/
@@ -40,14 +53,8 @@ shopledger/
 │   ├── tests/
 │   │   └── api.test.js               # Jest + Supertest
 │   └── .env.example
-└── client/
-    └── src/
-        ├── api.js                    # fetch wrapper + formatters
-        ├── context/
-        │   └── AuthContext.jsx       # login state
-        ├── components/               # Layout, Modal, CustomerForm
-        ├── pages/                    # AuthPage, Dashboard, Customers, CustomerDetail
-        └── styles.css
+├── .gitignore
+└── README.md
 ```
 
 ## Run
